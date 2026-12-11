@@ -232,6 +232,10 @@ formPemesanan?.addEventListener("submit", async (event) => {
       `Pemesanan #${orderId} berhasil diajukan! Admin akan segera menghubungi WhatsApp ${wa} untuk konfirmasi.`
     );
     submitBtn.textContent = "Pemesanan Terkirim";
+
+    setTimeout(() => {
+      window.location.href = `pesanUnitBerhasil.html?order_id=${encodeURIComponent(orderId)}`;
+    }, 800);
   } catch {
     showStatus("danger", "Gagal terhubung ke server. Periksa koneksi lalu coba lagi.");
     submitBtn.disabled = false;

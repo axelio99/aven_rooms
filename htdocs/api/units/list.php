@@ -21,11 +21,21 @@ if (isset($_GET['last_id']) && $_GET['last_id'] !== '') {
 $q = trim((string) ($_GET['q'] ?? ''));
 if (mb_strlen($q) > 50) $errors['q'] = 'maksimal 50 huruf';
 
+$sortMap = [
+    'newest'     => 'u.id DESC',
+    'price_asc'  => 'u.price ASC, u.id DESC',
+    'price_desc' => 'u.price DESC, u.id DESC',
+];
+$sort = isset($_GET['sort']) && $_GET['sort'] !== '' ? (string) $_GET['sort'] : 'newest';
+if (!isset($sortMap[$sort])) {
+    $errors['sort'] = 'harus salah satu dari: newest, price_asc, price_desc';
+}
+
 if ($errors) json_error('VALIDATION', 'Input tidak valid', 422, $errors);
 
 $limit = min(max((int) ($_GET['limit'] ?? 20), 1), 50);
 
-// --- query: hanya unit ready, paging pakai id (keyset) ---
+// --- query: hanya unit ready, paging pakai id (keyset) saat urut terbaru ---
 $sql = "SELECT u.id, u.name, u.storage, u.color, u.price, u.battery_health,
                u.completeness, u.origin, u.network,
                c.name AS category,
@@ -37,15 +47,16 @@ $sql = "SELECT u.id, u.name, u.storage, u.color, u.price, u.battery_health,
 $params = [];
 
 if ($categoryId !== null) { $sql .= ' AND u.category_id = ?'; $params[] = $categoryId; }
-if ($lastId !== null)     { $sql .= ' AND u.id < ?';          $params[] = $lastId; }
+if ($sort === 'newest' && $lastId !== null) { $sql .= ' AND u.id < ?'; $params[] = $lastId; }
 if ($q !== '') {
     // % dan _ dari user di-escape. Tabel kecil, jadi LIKE '%...%' masih aman.
     $sql .= ' AND u.name LIKE ?';
     $params[] = '%' . addcslashes($q, '%_\\') . '%';
 }
 
+$orderBy = $sortMap[$sort];
 $fetch = $limit + 1;   // ambil 1 lebih buat tahu masih ada halaman berikutnya
-$sql .= " ORDER BY u.id DESC LIMIT $fetch";   // $fetch sudah int, aman
+$sql .= " ORDER BY $orderBy LIMIT $fetch";   // $orderBy dari whitelist & $fetch int, aman
 
 $st = db()->prepare($sql);
 $st->execute($params);
@@ -63,5 +74,5 @@ unset($r);
 
 json_ok([
     'items'       => $rows,
-    'next_cursor' => $hasMore ? end($rows)['id'] : null,
+    'next_cursor' => ($sort === 'newest' && $hasMore) ? end($rows)['id'] : null,
 ]);
