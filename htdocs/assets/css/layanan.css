@@ -61,6 +61,28 @@ body {
   text-decoration: none;
 }
 
+.navlist a {
+  position: relative;
+  padding-bottom: 8px;
+  color: #2B1B12;
+  text-decoration: none;
+}
+
+.navlist a.aktif {
+  color: #7E4F30;
+}
+
+.navlist a.aktif::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #7E4F30;
+  border-radius: 2px;
+}
+
 .btnMasuk {
   display: flex;
   justify-content: center;
