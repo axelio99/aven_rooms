@@ -26,8 +26,10 @@ semuaKartu.forEach((kartu) => {
   });
 });
 
-if (window.location.hash === "#form-titip" || window.location.hash === "#form-cari") {
-  bukaTabForm(window.location.hash.slice(1), false);
+if (window.location.hash === "#form-cari") {
+  bukaTabForm("form-cari", false);
+} else {
+  bukaTabForm("form-titip", false);
 }
 
 function createStatusBox(form) {
