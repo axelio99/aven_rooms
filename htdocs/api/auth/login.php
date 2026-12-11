@@ -17,6 +17,10 @@ if ($email === '' || $password === '') {
     json_error('VALIDATION_ERROR', 'Email dan password wajib diisi', 422);
 }
 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    json_error('INVALID_EMAIL', 'Format email tidak valid', 422);
+}
+
 $pdo = db();
 
 $stmt = $pdo->prepare("

@@ -105,6 +105,9 @@
                 if (!email) {
                     showFieldError('email', 'Email wajib diisi.');
                     hasClientError = true;
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showFieldError('email', 'Format email tidak valid.');
+                    hasClientError = true;
                 }
                 if (!password) {
                     showFieldError('password', 'Kata sandi wajib diisi.');
