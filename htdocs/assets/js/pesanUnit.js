@@ -17,3 +17,29 @@ pilihanMetode.forEach((radio) => {
 });
 
 perbaruiFormTransaksi();
+
+const formPemesanan = document.getElementById("formPemesanan");
+
+function perbaruiFormTransaksi() {
+  const codDipilih =
+    document.querySelector('input[name="metode"]:checked')?.value === "cod";
+
+  bagianCod.hidden = !codDipilih;
+
+  bagianCod.querySelectorAll("input, select, textarea").forEach((field) => {
+    field.required = codDipilih && field.id !== "catatanTambahan";
+  });
+}
+
+pilihanMetode.forEach((radio) => {
+  radio.addEventListener("change", perbaruiFormTransaksi);
+});
+
+formPemesanan.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  // Untuk preview alur halaman saja.
+  window.location.href = "pesanan-berhasil.html";
+});
+
+perbaruiFormTransaksi();
