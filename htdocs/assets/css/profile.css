@@ -322,11 +322,25 @@ body {
 }
 
 .aksi-riwayat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  color: #2B1B12;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.aksi-riwayat a {
   color: #7E4F30;
   font-size: 12px;
   font-weight: 600;
-  text-align: right;
   text-decoration: none;
+}
+
+.aksi-riwayat a:hover {
+  text-decoration: underline;
 }
 
 .footer {
