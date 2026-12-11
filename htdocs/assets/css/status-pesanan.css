@@ -58,15 +58,27 @@ body {
 }
 
 .navlist a {
+  position: relative;
   color: #000;
   text-decoration: none;
   font-size: 15px;
+  padding-bottom: 6px;
 }
 
 .navlist a:hover,
 .navlist a.aktif {
   color: #7E4F30;
-  font-weight: 600;
+}
+
+.navlist a.aktif::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #7E4F30;
+  border-radius: 2px;
 }
 
 .btnMasuk {
