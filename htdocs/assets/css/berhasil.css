@@ -1,0 +1,63 @@
+.halaman-berhasil {
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  color: #2b1b12;
+}
+
+.card-berhasil {
+  width: min(100%, 520px);
+  padding: 40px 28px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e6daca;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgb(43 27 18 / 6%);
+}
+
+.ikon-berhasil {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  color: #fff;
+  background: #7e4f30;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.card-berhasil h1 {
+  margin: 0 0 12px;
+  color: #2b1b12;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+}
+
+.card-berhasil p {
+  margin: 0 0 24px;
+  color: #6f5e50;
+  line-height: 1.6;
+}
+
+.btn-kembali-katalog {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  color: #fff;
+  background: #7e4f30;
+  border: 1px solid #7e4f30;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-kembali-katalog:hover {
+  color: #fff;
+  background: #55321e;
+}
